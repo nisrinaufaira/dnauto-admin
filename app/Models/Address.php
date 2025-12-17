@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Address extends Model
+{
+    protected $table = 'addresses';
+    protected $primaryKey = 'address_id';
+
+    const UPDATED_AT = null;
+
+    protected $fillable = [
+        'user_id',
+        'label',
+        'recipient_name',
+        'recipient_phone',
+        'full_address',
+        'is_default',
+    ];
+
+    protected $casts = [
+        'is_default' => 'boolean',
+        'created_at' => 'datetime',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id', 'user_id');
+    }
+}
